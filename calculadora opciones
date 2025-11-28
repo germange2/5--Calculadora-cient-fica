@@ -91,3 +91,111 @@ void mostrarMenu() {
     cout << "0. Salir\n";
     cout << "Opción: ";
 }
+
+int main() {
+    Calculadora calc;
+    int opcion;
+    double num1, num2, num3;
+    int exponente, indice;
+    
+    do {
+        mostrarMenu();
+        cin >> opcion;
+        
+        try {
+            switch(opcion) {
+                case 1:
+                    cout << "Ingrese el primer número: ";
+                    cin >> num1;
+                    cout << "Ingrese el segundo número (opcional, Enter para 0): ";
+                    cin >> num2;
+                    cout << "Resultado: " << calc.sumar(num1, num2) << endl;
+                    break;
+                    
+                case 2:
+                    cout << "Ingrese el primer número: ";
+                    cin >> num1;
+                    cout << "Ingrese el segundo número: ";
+                    cin >> num2;
+                    cout << "Resultado: " << calc.restar(num1, num2) << endl;
+                    break;
+                    
+                case 3:
+                    cout << "Ingrese el primer número: ";
+                    cin >> num1;
+                    cout << "Ingrese el segundo número: ";
+                    cin >> num2;
+                    cout << "Resultado: " << calc.multiplicar(num1, num2) << endl;
+                    break;
+                    
+                case 4:
+                    cout << "Ingrese el dividendo: ";
+                    cin >> num1;
+                    cout << "Ingrese el divisor: ";
+                    cin >> num2;
+                    cout << "Resultado: " << calc.dividir(num1, num2) << endl;
+                    break;
+                    
+                case 5:
+                    cout << "Ingrese un número entero: ";
+                    cin >> exponente;
+                    cout << "Resultado: " << calc.factorial(exponente) << endl;
+                    break;
+                    
+                case 6:
+                    cout << "Ingrese la base: ";
+                    cin >> num1;
+                    cout << "Ingrese el exponente: ";
+                    cin >> exponente;
+                    cout << "Resultado: " << calc.potencia(num1, exponente) << endl;
+                    break;
+                    
+                case 7:
+                    cout << "Ingrese el número: ";
+                    cin >> num1;
+                    cout << "Resultado: " << calc.raizCuadrada(num1) << endl;
+                    break;
+                    
+                case 8:
+                    cout << "Ingrese el número: ";
+                    cin >> num1;
+                    cout << "Ingrese el índice de la raíz: ";
+                    cin >> indice;
+                    cout << "Resultado: " << calc.raizNesima(num1, indice) << endl;
+                    break;
+                    
+                case 9:
+                    cout << "Ingrese el primer número: ";
+                    cin >> num1;
+                    cout << "Ingrese el segundo número: ";
+                    cin >> num2;
+                    cout << "Ingrese el tercer número: ";
+                    cin >> num3;
+                    cout << "Resultado: " << calc.sumar(num1, num2, num3) << endl;
+                    break;
+                    
+                case 0:
+                    cout << "\n¡Gracias por usar la calculadora!\n";
+                    break;
+                    
+                default:
+                    cout << "Opción no válida. Intente nuevamente.\n";
+            }
+        }
+        catch (const invalid_argument& e) {
+            cout << "\n⚠️  " << e.what() << "\n";
+        }
+        catch (const exception& e) {
+            cout << "\n⚠️  Error inesperado: " << e.what() << "\n";
+        }
+        
+        if (opcion != 0) {
+            cout << "\nPresione Enter para continuar...";
+            cin.ignore();
+            cin.get();
+        }
+        
+    } while (opcion != 0);
+    
+    return 0;
+}
