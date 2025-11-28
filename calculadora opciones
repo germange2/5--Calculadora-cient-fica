@@ -1,0 +1,93 @@
+#include <iostream>
+#include <cmath>
+#include <stdexcept>
+#include <iomanip>
+
+using namespace std;
+
+// Clase Calculadora con funciones sobrecargadas y manejo de excepciones
+class Calculadora {
+public:
+    // ==================== OPERACIONES BÁSICAS ====================
+    
+    // Suma con parámetro por omisión
+    double sumar(double a, double b = 0) {
+        return a + b;
+    }
+    
+    // Sobrecarga de suma para tres números
+    double sumar(double a, double b, double c) {
+        return a + b + c;
+    }
+    
+    // Resta con parámetro por omisión
+    double restar(double a, double b = 0) {
+        return a - b;
+    }
+    
+    // Multiplicación con parámetro por omisión
+    double multiplicar(double a, double b = 1) {
+        return a * b;
+    }
+    
+    // División con manejo de excepciones
+    double dividir(double a, double b) {
+        if (b == 0) {
+            throw invalid_argument("Error: División entre cero no permitida");
+        }
+        return a / b;
+    }
+    
+    // ==================== OPERACIONES AVANZADAS ====================
+    
+    // Factorial recursivo con manejo de excepciones
+    long long factorial(int n) {
+        if (n < 0) {
+            throw invalid_argument("Error: El factorial no está definido para números negativos");
+        }
+        if (n == 0 || n == 1) {
+            return 1;
+        }
+        return n * factorial(n - 1);
+    }
+    
+    // Potencia con parámetro por omisión (exponente = 2 por defecto)
+    double potencia(double base, int exponente = 2) {
+        return pow(base, exponente);
+    }
+    
+    // Sobrecarga de potencia con double como exponente
+    double potencia(double base, double exponente) {
+        return pow(base, exponente);
+    }
+    
+    // Raíz cuadrada con manejo de excepciones
+    double raizCuadrada(double numero) {
+        if (numero < 0) {
+            throw invalid_argument("Error: No se puede calcular la raíz cuadrada de un número negativo");
+        }
+        return sqrt(numero);
+    }
+    
+    // Raíz n-ésima con parámetro por omisión (índice = 2 por defecto)
+    double raizNesima(double numero, int indice = 2) {
+        if (numero < 0 && indice % 2 == 0) {
+            throw invalid_argument("Error: No se puede calcular raíz par de un número negativo");
+        }
+        return pow(numero, 1.0 / indice);
+    }
+};
+
+void mostrarMenu() {
+    cout << "\n1. Suma\n";
+    cout << "2. Resta\n";
+    cout << "3. Multiplicación\n";
+    cout << "4. División\n";
+    cout << "5. Factorial\n";
+    cout << "6. Potencia\n";
+    cout << "7. Raíz cuadrada\n";
+    cout << "8. Raíz n-ésima\n";
+    cout << "9. Suma de tres números\n";
+    cout << "0. Salir\n";
+    cout << "Opción: ";
+}
